@@ -1,0 +1,32 @@
+{
+  "name": "tron-agent-tools",
+  "version": "0.1.0",
+  "description": "Tools for AI agents that send USDT (TRC-20) on TRON: network fee, a check before sending, and energy orders inside hard limits. Vercel AI SDK, LangChain.js, ElizaOS.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/Tronergy/tron-agent-tools.git" },
+  "homepage": "https://tronergy.io",
+  "keywords": ["tron", "usdt", "trc20", "ai-agent", "agent-tools", "ai-sdk", "langchain", "elizaos", "energy"],
+  "engines": { "node": ">=22.13" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./ordering": { "types": "./dist/ordering.d.ts", "default": "./dist/ordering.js" },
+    "./adapters": { "types": "./dist/adapters.d.ts", "default": "./dist/adapters.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc && cp src/transfer.js src/transfer.d.ts dist/",
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "test:live": "node --no-warnings test/live.mjs"
+  },
+  "peerDependencies": { "tronweb": "^6.0.0" },
+  "peerDependenciesMeta": { "tronweb": { "optional": true } },
+  "devDependencies": {
+    "@elizaos/core": "2.0.5",
+    "@langchain/core": "1.5.7",
+    "@types/node": "^24.0.0",
+    "ai": "7.1.23",
+    "tronweb": "6.5.3",
+    "typescript": "5.9.3"
+  }
+}
